@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LetterNuvio</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+
+    <!-- Header -->
+    <div class="popup-header">
+      <img src="icons/icon128.png" alt="LetterNuvio Logo" class="popup-logo">
+      <div>
+        <h1 class="popup-title">LetterNuvio</h1>
+        <p class="popup-subtitle">Letterboxd → Nuvio</p>
+      </div>
+    </div>
+
+    <!-- Logged Out State -->
+    <div id="view-login">
+      <p class="popup-desc">Sign in with your Nuvio account to add films directly to your library.</p>
+      
+      <form id="login-form">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="your@email.com" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+        <div id="login-error" class="error-msg" style="display:none;"></div>
+        <button type="submit" id="login-btn" class="btn btn-primary">
+          <span id="login-btn-text">Sign In to Nuvio</span>
+          <span id="login-spinner" class="spinner" style="display:none;"></span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Logged In State -->
+    <div id="view-account" style="display:none;">
+      <div class="account-card">
+        <div class="account-avatar">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </div>
+        <div class="account-info">
+          <p class="account-email" id="account-email"></p>
+          <p class="account-status">✓ Connected to Nuvio</p>
+          <p class="account-expiry" id="account-expiry"></p>
+        </div>
+      </div>
+      <div class="account-actions">
+        <button id="refresh-btn" class="btn btn-primary">
+          <span id="refresh-btn-text">Refresh Session</span>
+          <span id="refresh-spinner" class="spinner" style="display:none;"></span>
+        </button>
+        <button id="logout-btn" class="btn btn-secondary">Sign Out</button>
+      </div>
+      <div id="account-error" class="error-msg" style="display:none; margin-top: 10px;"></div>
+    </div>
+
+    <!-- Footer -->
+    <div class="popup-footer">
+      <a href="https://3-pr.github.io" target="_blank" rel="noopener noreferrer" class="popup-site-link">
+        3-pr.github.io
+      </a>
+    </div>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

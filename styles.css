@@ -1,0 +1,113 @@
+/* ══════════════════════════════════════════════════════════════
+   LetterNuvio v1.0 — Native Letterboxd Integration
+   Styled to match Letterboxd's design with Nuvio accents.
+   bg: #14181c  border: #303840  accent: #0070f3
+   ══════════════════════════════════════════════════════════════ */
+
+#letternuvio-container {
+  margin: 8px 0;
+  width: 100%;
+  background: #14181c;
+  border: 1px solid #303840;
+  border-radius: 3px;
+  overflow: hidden;
+  font-family: "GraphikWeb", "Graphik Web", -apple-system, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ln-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #1e2428;
+}
+
+.ln-logo {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: #0070f3;
+}
+
+.ln-status {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #445566;
+  flex: 1;
+}
+
+.ln-body {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ln-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid #303840;
+  border-radius: 3px;
+  background: #1c2228;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none !important;
+  color: #99aabb !important;
+  transition: all 0.15s ease;
+  line-height: 1;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.ln-btn-library {
+  width: 100%;
+  border-color: #1e3348;
+  background: #141e28;
+  color: #0070f3 !important;
+}
+
+.ln-btn-library:hover {
+  background: #1a2d40;
+  border-color: #0070f3;
+  color: #4da3ff !important;
+}
+
+.ln-btn.ln-loading {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.ln-btn.ln-disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.ln-btn.ln-success {
+  background: #142014 !important;
+  border-color: #286428 !important;
+  color: #66cc88 !important;
+}
+
+.ln-btn.ln-error {
+  background: #201414 !important;
+  border-color: #642828 !important;
+  color: #cc6666 !important;
+}
+
+.ln-icon-stroke {
+  width: 12px;
+  height: 12px;
+  stroke: currentColor;
+  fill: none;
+}

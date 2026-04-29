@@ -1,0 +1,4 @@
+.DS_Store
+*.zip
+test_access.txt
+node_modules/
