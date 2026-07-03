@@ -3,8 +3,8 @@
  * Handles Nuvio library API calls via Supabase RPC.
  */
 
-const NUVIO_REST_API = "https://dpyhjjcoabcglfmgecug.supabase.co/rest/v1";
-const NUVIO_API_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRweWhqamNvYWJjZ2xmbWdlY3VnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA3ODYyNDcsImV4cCI6MjA4NjM2MjI0N30.U-3QSNDdpsnvRk_7ZL419AFTOtggHJJcmkodxeXjbkg";
+const NUVIO_REST_API = "https://api.nuvio.tv/rest/v1";
+const NUVIO_API_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzgxNTIxMzQ2LCJleHAiOjE5MzkyMDEzNDZ9.tmQaj682pwzehpqlgCDMnySOqiUvpgRbrE43T4VJpDI";
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.action === "addToNuvio") {

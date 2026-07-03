@@ -2,8 +2,8 @@
  * LetterNuvio — Popup Script
  */
 
-const NUVIO_AUTH_API = "https://dpyhjjcoabcglfmgecug.supabase.co/auth/v1";
-const NUVIO_API_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRweWhqamNvYWJjZ2xmbWdlY3VnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA3ODYyNDcsImV4cCI6MjA4NjM2MjI0N30.U-3QSNDdpsnvRk_7ZL419AFTOtggHJJcmkodxeXjbkg";
+const NUVIO_AUTH_API = "https://api.nuvio.tv/auth/v1";
+const NUVIO_API_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzgxNTIxMzQ2LCJleHAiOjE5MzkyMDEzNDZ9.tmQaj682pwzehpqlgCDMnySOqiUvpgRbrE43T4VJpDI";
 
 const viewLogin = document.getElementById("view-login");
 const viewAccount = document.getElementById("view-account");
@@ -18,13 +18,14 @@ const refreshBtnText = document.getElementById("refresh-btn-text");
 const refreshSpinner = document.getElementById("refresh-spinner");
 const accountError = document.getElementById("account-error");
 const accountExpiry = document.getElementById("account-expiry");
+const profileSelect = document.getElementById("profile-select");
 
 let countdownInterval;
 
 async function init() {
   const { nuvioAuth } = await chrome.storage.local.get("nuvioAuth");
   if (nuvioAuth?.access_token && nuvioAuth?.email) {
-    showAccountView(nuvioAuth.email, nuvioAuth.expires_at);
+    showAccountView(nuvioAuth.email, nuvioAuth.expires_at, nuvioAuth.profile_id);
   } else {
     showLoginView();
   }
@@ -36,10 +37,11 @@ function showLoginView() {
   if (countdownInterval) clearInterval(countdownInterval);
 }
 
-function showAccountView(email, expiresAt) {
+function showAccountView(email, expiresAt, profileId = 1) {
   viewLogin.style.display = "none";
   viewAccount.style.display = "block";
   accountEmail.textContent = email;
+  if (profileSelect) profileSelect.value = profileId;
 
   if (countdownInterval) clearInterval(countdownInterval);
 
@@ -113,7 +115,7 @@ loginForm.addEventListener("submit", async (e) => {
       },
     });
 
-    showAccountView(email, expiresAt);
+    showAccountView(email, expiresAt, 1);
   } catch (err) {
     loginError.textContent = err.message;
     loginError.style.display = "block";
@@ -164,7 +166,7 @@ refreshBtn.addEventListener("click", async () => {
       },
     });
 
-    showAccountView(nuvioAuth.email, expiresAt);
+    showAccountView(nuvioAuth.email, expiresAt, nuvioAuth.profile_id);
 
     // Success feedback
     refreshBtnText.textContent = "Session Updated!";
@@ -193,6 +195,20 @@ function setRefreshing(loading) {
   refreshBtnText.textContent = loading ? "Refreshing..." : "Refresh Session";
   refreshSpinner.style.display = loading ? "inline-block" : "none";
   refreshBtn.disabled = loading;
+}
+
+if (profileSelect) {
+  profileSelect.addEventListener("change", async (e) => {
+    const { nuvioAuth } = await chrome.storage.local.get("nuvioAuth");
+    if (nuvioAuth) {
+      await chrome.storage.local.set({
+        nuvioAuth: { 
+          ...nuvioAuth,
+          profile_id: parseInt(e.target.value)
+        }
+      });
+    }
+  });
 }
 
 init();
